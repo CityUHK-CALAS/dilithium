@@ -6,7 +6,51 @@ This repository contains the official reference implementation of the [Dilithium
 
 ## Build instructions
 
-The implementations contain several test and benchmarking programs and a Makefile to facilitate compilation.
+The implementations contain several test and benchmarking programs.  The
+recommended way to build them is via CMake, but the legacy Makefiles and shell
+scripts remain available and behave exactly as before.
+
+### Building with CMake
+
+```sh
+cmake -S . -B build
+cmake --build build -j
+```
+
+The default configuration builds the reference implementation on every
+platform, and additionally enables the AVX2 implementation automatically when
+the host CPU advertises x86_64 support.  You can explicitly toggle the
+components via
+
+```sh
+cmake -S . -B build \
+  -DDILITHIUM_ENABLE_REF=ON \
+  -DDILITHIUM_ENABLE_AVX2=OFF
+```
+
+To build shared libraries instead of static archives pass
+`-DDILITHIUM_BUILD_SHARED=ON`.  Tests are enabled by default and registered
+with CTest; run them with
+
+```sh
+cmake --build build -j
+cd build
+ctest --output-on-failure
+```
+
+If you do not need the (time-consuming) test executables, configure with
+`-DDILITHIUM_ENABLE_TESTS=OFF -DBUILD_TESTING=OFF`.
+
+### Legacy Makefiles
+
+The Makefiles under `ref/` and `avx2/` can still be used directly:
+
+```sh
+cd ref
+make
+```
+
+### Prerequisites
 
 ### Prerequisites
 
